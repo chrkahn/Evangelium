@@ -1,28 +1,69 @@
-# Welcome to Salt & Light
+#  Salt & Light: Missionary–Church Connection Platform
 
-### How to run a local server
+**Evangelium**—also known as *Salt & Light*—is a full‑stack web application designed to connect missionaries and churches, building supportive, meaningful relationships through modern, scalable tech.
 
-Steps 3-5 should only be necessary the first time you do it.
-1. Access the repository on VS Code
-2. Right click the `app/` folder within our repository and select "open in integrated terminal"
-3. Type `pip` to see if it is installed
-4. If not follow the install instructions
-5. Run the command `pip install -r ./requirements.txt`
-6. Run the command `python3 manage.py runserver`
+---
 
-### :sparkles: Githooks setup :sparkles:
+##  Purpose & Scope
 
-Githooks are awesome! They keep the code nice and clean and your QA process short
-and sweet. Hooks run before things like commit and push to keep you from forgetting
-things that are really easy to forget.
+This application enables missionaries to share needs, updates, and personal profiles, while allowing churches and supporters to discover, filter, and connect meaningfully. It emphasizes mutual discovery, support, and streamlined communication.
 
-To use them, it's as easy as running `git config core.hooksPath .githooks` after
-you've pulled the latest changes of course. :)
+---
 
-Since most everyone in this project is using VSCode, you should be able to do this
-in the VSCode git config menu if needed. (Update this if I'm wrong. ;))
+##  Technical Stack
 
-Current hooks that exist:
+- **Backend**: Django (Python)
+  - REST API for user management, listings, matchmaking, messaging
+  - Guards business logic, authentication, data persistence
+- **Frontend**: Vue.js
+  - Responsive user interfaces, dynamic filtering, intuitive UX
+- **Other Tools**:
+  - Docker Compose (`compose.yaml`) orchestration
+  - Git hooks for automated linting and protection against direct main pushes (`.githooks`)
+  - Dependency management (`requirements.txt`, `package.json`, `package-lock.json`)
+  
+---
 
-1. a pre-push hook to prevent accidental push to main and lint your code before sending
-   off to github
+##  Getting Started — Local Setup
+
+Use this guide to run the app locally for testing and development:
+
+1. Clone the repo and open in VS Code.
+2. Navigate into the `app/` folder via Integrated Terminal.
+3. Ensure Python and pip are installed.
+4. Install backend dependencies:
+   `pip install -r requirements.txt`
+   
+Set up Git hooks to enforce quality controls:
+   `git config core.hooksPath .githooks`
+
+Launch the server:
+   `python3 manage.py runserver`
+
+In a separate terminal, install frontend dependencies and start the Vue.js dev server:
+   `cd Frontend
+   npm install
+   npm run serve`
+
+Architecture Overview
+[Frontend (Vue.js)] ⇄ [Backend API (Django)] ⇄ [Database]
+Frontend handles:
+User sign-up/login
+Search, filters, profile management
+Matching and messaging features
+
+Backend manages:
+Authentication and secure endpoints
+Business logic, data models (missionary profiles, tags, filters)
+Matching algorithm
+
+DevOps:
+Docker/compose for containerized services
+Git hooks to maintain clean development workflow
+Development Workflow
+
+Branches: Feature branches → Pull Requests → Code review → Merge into main
+
+Code Quality: Linters and pre-push hooks enforce style and correctness.
+
+Deployments: Planned for staging and production via Docker orchestration.
